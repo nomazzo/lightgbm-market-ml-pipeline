@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.cfg
+*.key
+*.pem
+*.p12
+*.pfx
+tokens.json
+token.json
+
+# Runtime outputs and private data
+data/
+logs/
+out/
+output/
+reports/
+run/
+runs/
+tmp/
+artifacts/
+*.csv
+*.csv.gz
+*.parquet
+*.zip
+*.jsonl
+*.log
+!examples/sample_ohlcv.csv
+
+# Model artifacts
+models/
+*.pkl
+*.pickle
+*.joblib
+*.pb
+*.lgb
+*.model
+
+# Notebooks and generated notebook checkpoints
+.ipynb_checkpoints/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

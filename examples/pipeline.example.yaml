@@ -1,0 +1,20 @@
+symbol: BTCUSDT_SAMPLE
+input_csv: null
+output_dir: reports
+n_rows: 600
+horizon: 3
+threshold: 0.0
+train_ratio: 0.6
+val_ratio: 0.2
+gap: 3
+lags: [1, 2, 3, 5]
+windows: [5, 10, 20]
+lightgbm:
+  objective: binary
+  learning_rate: 0.05
+  num_leaves: 31
+  n_estimators: 200
+  min_child_samples: 20
+  subsample: 0.9
+  colsample_bytree: 0.9
+  random_state: 42
