@@ -65,16 +65,6 @@
 
 このリポジトリには上記の本番データ、privateな特徴量、最適化済みパラメータ、実売買シグナルは含めていません。代わりに、`features.py`、`labels.py`、`split.py`、`train.py`、`evaluate.py` という形で、案件でも重要になる境界と検証の考え方を読み取れるようにしています。
 
-## 対応しやすい案件
-
-- 取引所APIやCSVから取得した市場データの前処理
-- OHLCV / 板情報 / 約定データを使った特徴量設計
-- LightGBM を使った分類・回帰モデルの検証
-- リークを避けた時系列split / walk-forward検証の設計
-- 既存Notebookの整理、CLI化、再現可能なパイプライン化
-- feature importance や検証結果のレポート作成
-- 研究コードを公開・共有しやすい形へ切り出す作業
-
 ## Architecture
 
 ```text
@@ -99,8 +89,7 @@ lightgbm-market-ml-pipeline/
 │   ├── publication-plan.md
 │   ├── feature-schema.md
 │   ├── validation-design.md
-│   ├── sample-output.md
-│   └── release-checklist.md
+│   └── sample-output.md
 └── tests/
 ```
 
@@ -121,7 +110,6 @@ lightgbm-market-ml-pipeline/
 - [docs/feature-schema.md](docs/feature-schema.md): 入力データ、特徴量、ラベルの説明
 - [docs/validation-design.md](docs/validation-design.md): 時系列splitとリーク対策
 - [docs/sample-output.md](docs/sample-output.md): CLIとレポート出力例
-- [docs/release-checklist.md](docs/release-checklist.md): 公開前チェックリスト
 
 ## Setup
 
@@ -153,8 +141,6 @@ python -m unittest discover -s tests
 
 出力例は [docs/sample-output.md](docs/sample-output.md) にまとめています。
 
-公開前の確認項目は [docs/release-checklist.md](docs/release-checklist.md) にまとめています。
-
 ## 公開用サンプルとして除外しているもの
 
 このリポジトリには、以下を含めていません。
@@ -176,7 +162,6 @@ python -m unittest discover -s tests
 
 ## 関連リポジトリ
 
-- [mobile-app-portfolio](https://github.com/nomazzo/mobile-app-portfolio): 全体のアプリポートフォリオ説明
 - [market-data-recorder-aws](https://github.com/nomazzo/market-data-recorder-aws): public WebSocket 市場データレコーダー
 - [trading-bot-framework-sample](https://github.com/nomazzo/trading-bot-framework-sample): 取引Botのアーキテクチャと mock 実行環境
 - [hyperliquid-mm-simulator](https://github.com/nomazzo/hyperliquid-mm-simulator): Hyperliquid を題材にしたマーケットメイクシミュレーター

@@ -1,12 +1,12 @@
-# Validation Design
+# 検証設計
 
-このドキュメントは、市場データをLightGBMで検証する際のsplit方針と、リークを避けるための考え方をまとめたものです。
+このドキュメントは、市場データをLightGBMで検証する際のsplit方針と、リークを避けるための考え方をまとめたもの。
 
 ## 基本方針
 
-市場データは時系列データなので、公開用サンプルではrandom splitをデフォルトにしていません。
+市場データは時系列データなので、公開用サンプルではrandom splitをデフォルトにしていない。
 
-代わりに、`src/lightgbm_market_ml/split.py` の `chronological_split()` で、以下の順番に分割します。
+代わりに、`src/lightgbm_market_ml/split.py` の `chronological_split()` で、以下の順番に分割する。
 
 ```text
 train -> gap -> validation -> gap -> test
@@ -22,15 +22,15 @@ gap: 3
 
 ## なぜgapを置くか
 
-ラベルは `horizon` 本先の価格を参照します。
+ラベルは `horizon` 本先の価格を参照する。
 
-trainとvalidation、validationとtestが完全に隣接していると、rolling featureやfuture labelの作り方によっては、境界付近で検証が甘く見えることがあります。
+trainとvalidation、validationとtestが完全に隣接していると、rolling featureやfuture labelの作り方によっては、境界付近で検証が甘く見えることがある。
 
-公開版では、シンプルな安全策としてsplit間に `gap` を置いています。
+公開版では、シンプルな安全策としてsplit間に `gap` を置いている。
 
-## Pipeline Order
+## Pipelineの処理順
 
-CLIでは以下の順番で処理します。
+CLIでは以下の順番で処理する。
 
 1. OHLCVを読み込む、またはsynthetic dataを生成
 2. 過去・現在のデータから特徴量を生成
@@ -41,11 +41,11 @@ CLIでは以下の順番で処理します。
 7. testで最終評価
 8. JSON / Markdown report を出力
 
-## Metrics
+## 評価指標
 
-公開版では、分類指標を中心に出力します。
+GitHub公開版では、分類指標を中心に出力する。
 
-| Metric | Description |
+| 指標 | 説明 |
 | --- | --- |
 | `accuracy` | 正解率 |
 | `precision` | positive予測の精度 |
@@ -55,11 +55,11 @@ CLIでは以下の順番で処理します。
 | `positive_rate` | long方向と判定した比率 |
 | `avg_future_return_when_long` | long判定時の平均将来リターン |
 
-`avg_future_return_when_long` は実運用成績ではありません。サンプルデータに対する簡易チェックです。
+`avg_future_return_when_long` は実運用成績ではなく、サンプルデータに対する簡易チェック。
 
 ## 実運用版での拡張
 
-実運用版では、以下のような検証設計を扱っていました。
+実運用版では、以下のような検証設計を扱っている。
 
 - walk-forward validation
 - 銘柄別 / 期間別のholdout
@@ -69,4 +69,4 @@ CLIでは以下の順番で処理します。
 - market regime 別の性能確認
 - 学習期間と検証期間をずらした再学習テスト
 
-この公開版では、まず「リークを避けた時系列split」を読みやすく示すことを優先しています。
+この公開版では、まず「リークを避けた時系列split」を読みやすく示すことを優先している。
